@@ -51,7 +51,17 @@ invisible walls or height limits.
   into the game's own area loading and fall checks
 - `goal_src/jak1/dgos/game.gd`, `game.gp`, `decompiler/config/jak1/jak1_config.jsonc` — the light-eco Jak and the
   pelican made available everywhere, the feathers whitened from your own copy of the game
-- `decompiler/` — **extraction change:** the whitening of the feathers (`common_whiten_textures`)
+- `decompiler/config.{h,cpp}`, `decompiler/level_extractor/extract_level.cpp` — **extraction change:** the
+  whitening of the feathers (`common_whiten_textures`)
+- `game/graphics/opengl_renderer/loader/LoaderStages.cpp` — **engine change:** the renderer sends a newly loaded
+  area's textures and geometry to the graphics card in bigger pieces per frame (up to 10 ms, 16 MB of textures and
+  32 MB of geometry a frame, where the stock values are 4.5 ms, 1 MB and 2 MB), so the area you are flying toward
+  shows up sooner (the stock pacing spreads one load over roughly 80 frames). It applies to every area load, on
+  foot too
+- `game/graphics/opengl_renderer/loader/Loader.cpp`, `loader/common.h`, `game/graphics/pipelines/opengl.cpp` —
+  **engine changes carried over from Dark Flight and True Flight that do nothing for Jak 1:** debug-only timing
+  lines for each load step, a missing level file being skipped with an error instead of stopping the game, and
+  three more cached levels for Jak II only
 
 Every change to the game's own files is marked with a `LIGHT JAK` comment.
 
@@ -62,7 +72,7 @@ There is no settings menu: every number of the flight, the camera, the poses and
 
 ## Building
 
-The extraction change means this mod needs its own build of the OpenGOAL tools, which the release carries: the
+The extraction and engine changes mean this mod needs its own build of the OpenGOAL tools, which the release carries: the
 feathers are whitened while your game is extracted, so a first install takes as long as a full extraction. If you
 build the code yourself from a clone, use the extractor built from this repository and extract with `--decompile`
 once, or the wings come out in the pelican's own colours.
