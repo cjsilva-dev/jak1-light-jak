@@ -326,7 +326,7 @@
 ;;   2  glide: his swim stroke swaying near its widest spread, faded in / out with the glide
 ;; Why our own mix: the jump states keep running their animation code in flight, and target-double-jump writes a blend
 ;; weight into channel 1 every frame, so a ja-channel-push! crossfade (whose control channel is channel 1) was forced
-;; to full at once and the glide pose snapped in (filmed on the Deck, 2026-10-17); and each flap used to jump the frame
+;; to full at once and the glide pose snapped in (filmed, 2026-10-17); and each flap used to jump the frame
 ;; straight back to the crouch, a pop on every press (Corey: "the flap during x presses still feels choppy"). Our post
 ;; runs after their code, so the weights and frames set here are the ones evaluated.
 (defun lj-smooth ((x float))

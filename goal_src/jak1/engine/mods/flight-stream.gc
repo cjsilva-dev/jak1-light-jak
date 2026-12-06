@@ -10,12 +10,12 @@
 ;; (borrow, alias and master levels, the C++ fr3 pre-warm and DGO drain, the flight wall) and what it does differently
 ;; is here (two level slots, want-levels with two names, want-vis by nickname, its collision probe). The Jak 1 facts and
 ;; the engine hooks are in flight-stream-h.gc, as in Jak 2/3; this file is not shared byte for byte, but its knobs keep
-;; the Jak 2/3 values where the rule is the same (fs-lint.py checks them).
+;; the Jak 2/3 values where the rule is the same.
 ;;
 ;; Jak 1 loads levels when Jak's (or the camera's) path crosses a load boundary (load-boundary-data.gc): 2D lines with
 ;; a top and a bottom plane. A crossing only counts between the planes, and many tops are under 60 m, so a flight over
 ;; a line, or around its end, never loads the next level: flown to at 30 m/s, the jungle never loaded and Misty never
-;; loaded and Jak died at the death line (measured on the Deck, 2026-11-19). flight-map.gc records which level owns the
+;; loaded and Jak died at the death line (measured, 2026-11-19). flight-map.gc records which level owns the
 ;; ground of each 16 m cell of the outdoor world and how high that ground is; while flying, the level under Jak and the
 ;; level under the point he reaches in a few seconds are looked up there and kept loaded and displayed.
 ;;
@@ -63,7 +63,6 @@
 ;; boundary crossed in flight is re-decided in the same frame; the endless-fall checks (logic-target.gc, collide-shape.gc)
 ;; ask *fs-endlessfall-hook* first; want-vis is held by *fs-vis-hold?*. From light-flight.gc: fs-tick while flying,
 ;; fs-land at the landing, fs-after-landing from Jak's post (lj-post) every frame he runs.
-;; Lint: lj-lint.py and fs-lint.py.
 
 ;; ---- LEVEL STREAMING WHILE FLYING ----
 (define *fs-stream-timer* 0)                ;; frames since the last decision

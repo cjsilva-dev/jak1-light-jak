@@ -15,7 +15,7 @@
 ;; Beach pelican's wings on his back (light-wings.gc). Every engine hook is tagged LIGHT JAK.
 ;;
 ;; Tuning lives in ONE static structure so it can be changed live from the REPL ((set! (-> *lj-tune* glide-sink) ...))
-;; and linted against True Flight's values (scripts/lint/lj-tune-lint.py in the jak-modding skill): the flight must feel
+;; and compared one to one with True Flight's values (named beside each field): the flight must feel
 ;; like Jak 3's Light Jak, not like Dark Flight (Corey, 2026-10-16). State lives in one static structure too: a handle
 ;; or a 64-bit value in a plain Jak 1 global loses its top half (symbol values are 32 bits), which once spawned a new
 ;; puppet every frame (2026-10-15).
@@ -50,7 +50,7 @@
    (dash-cooldown     time-frame) ;; (*fc-dash-cooldown*)
    (glide-launch      time-frame) ;; a flap pauses the glide this long (Jak 3: swoop-again plays out first; *fc-launch-time*)
    (flap-guard        time-frame) ;; a press this early in the double jump is the double jump's own, not a flap
-   ;; ---- the movement surfaces (copies of Jak 1's jump surface; lj-tune-lint checks them against True Flight's
+   ;; ---- the movement surfaces (copies of Jak 1's jump surface; their values are True Flight's
    ;; *lightjak-swoop-mods*, *lightjak-swoop-fast-mods*, *tf-glide-mods*, *tf-dark-dash-mods*) ----
    (fly-turnv         float)      ;; flapping
    (fly-speed         float)      ;; flapping, top and target speed
@@ -63,8 +63,8 @@
    (glide-seek        float)
    (glide-fric        float)
    (glide-pitch       float)      ;; degrees of forward lean in a glide (Jak 3's Light glide is upright: a small lean sells it on Jak 1's jump pose)
-   (pitch-ease        float)      ;; per second: the lean eases toward its target (it was 3 degrees a FRAME: at the
-                                  ;; Deck's 90 Hz he tipped in 0.1 s, before his limbs had blended; Corey: "awkward")
+   (pitch-ease        float)      ;; per second: the lean eases toward its target (it was 3 degrees a FRAME: at
+                                  ;; 90 Hz he tipped in 0.1 s, before his limbs had blended; Corey: "awkward")
    ;; ---- the superhero landing (Square in flight = Jak 1's ground pound, plunging) ----
    (slam-speed        float)      ;; the plunge starts at least this fast (*fc-slam-speed*)
    (slam-max          float)      ;; terminal plunge speed (Jak 1's own ground-pound cap)
@@ -86,7 +86,7 @@
    (cam-hit-min       float)      ;; a hit pulls the camera in, never closer than this share of the way out ...
    (cam-hit-back      float)      ;; ... and this share in front of the hit
    ;; ---- the flying pose: three layers on Jak's own channels (lj-flight-pose) ----
-   ;; RAW frames of eichar-jump-ja (a Deck frame scan, 2026-10-17: 0-6 the stiff launch, arms hanging and legs locked,
+   ;; RAW frames of eichar-jump-ja (a frame scan, 2026-10-17: 0-6 the stiff launch, arms hanging and legs locked,
    ;; which every flap used to land on; 15-24 arms out wide, legs tucking; 27-33 arms up and back)
    (pose-up           float)      ;; climbing fast
    (pose-apex         float)      ;; the crest
@@ -100,8 +100,8 @@
    (flap-in           time-frame) ;; the flap layer fades in this fast after a press
    (flap-play         time-frame) ;; ... plays from flap-from to flap-to over this
    (flap-out          time-frame) ;; ... then fades out over this
-   ;; the glide: Jak's swim stroke (eichar-swim-walk-ja, raw frames 0-33) held near its widest spread, swaying. The
-   ;; Deck screenshots of 2026-10-17 picked it over eleven loops: frames 0-3 and 15-18 spread, 9-12 tucked.
+   ;; the glide: Jak's swim stroke (eichar-swim-walk-ja, raw frames 0-33) held near its widest spread, swaying.
+   ;; Screenshots of 2026-10-17 picked it over eleven loops: frames 0-3 and 15-18 spread, 9-12 tucked.
    (pose-glide-mid    float)      ;; raw frame the sway centres on
    (pose-glide-amp    float)      ;; frames either side (Corey, 2026-10-17: "i liked his swimming animation during the
                                   ;; glide, it was the wings i didn't like": keep 2.0 at 0.7 Hz, the build he played)

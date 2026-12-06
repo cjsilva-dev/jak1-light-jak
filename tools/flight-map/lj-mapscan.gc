@@ -1,5 +1,5 @@
 ;; DEV ONLY (Light Jak in Jak 1): scan one active level's real ground into the game log, for the flight streamer's
-;; ground map (engine/mods/flight-map.gc). The Jak 1 port of the skill's mapscan/fs-mapscan.gc (Jak 2/3): same output
+;; ground map (engine/mods/flight-map.gc). The Jak 1 port of Dark Flight / True Flight's fs-mapscan.gc (Jak 2/3): same output
 ;; lines (MS / MR / MSEND, read by mapgen.py), Jak 1's probe (fill-and-probe-using-line-sphere with a collide-kind),
 ;; and the level's bsp bounding sphere for the extent (Jak 1's bsp has no collide-hash).
 ;; (ml "goal_src/jak1/lj-mapscan.gc"), stand with the level active, then (lj-mapscan 'level).
