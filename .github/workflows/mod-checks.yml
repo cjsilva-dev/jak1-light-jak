@@ -1,0 +1,38 @@
+name: Mod checks
+
+# Quick static checks of the mod's own changes (no build, no game data). The scripts are plain Python 3 and run the
+# same way locally: python3 .github/scripts/mod-checks/<script>.py
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    name: Shared files and generated map
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: shared-files
+        run: python3 .github/scripts/mod-checks/shared_files.py
+      - name: map-regenerates
+        if: success() || failure()
+        run: python3 .github/scripts/mod-checks/map_regenerates.py
+
+  footprint:
+    name: Stock-file budget and debug leftovers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the checks compare the mod with the upstream commits in its history
+          fetch-depth: 0
+      - name: stock-file-budget
+        run: python3 .github/scripts/mod-checks/stock_file_budget.py
+      - name: no-debug-leftovers
+        if: success() || failure()
+        run: python3 .github/scripts/mod-checks/no_debug_leftovers.py

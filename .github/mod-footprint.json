@@ -1,0 +1,133 @@
+{
+ "_about": "The mod's footprint on upstream OpenGOAL, checked by .github/scripts/mod-checks/stock_file_budget.py. base = the OG-Mod-Base commit this mod started from; merges whose subject matches upstream_merge_subjects bring in upstream (their second parent). mod_owned = files only this mod has (any size, glob patterns). stock = upstream files the mod edits, with the most lines it may add and remove. generated = files that must equal their generator's output (map_regenerates.py).",
+ "base": "9b712de7c230087a8867120e21d162cf8f4c8ef1",
+ "upstream_merge_subjects": "^Merge (OpenGOAL v|OG-Mod-Base main)",
+ "mod_owned": [
+  ".github/ISSUE_TEMPLATE/bug-report.yml",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/debug-allowlist.txt",
+  ".github/mod-footprint.json",
+  ".github/scripts/mod-checks/*",
+  ".github/shared.sha256",
+  ".github/workflows/dev-linux-build.yml",
+  ".github/workflows/mod-checks.yml",
+  "README.opengoal.md",
+  "goal_src/jak1/engine/mods/flight-map.gc",
+  "goal_src/jak1/engine/mods/flight-stream-h.gc",
+  "goal_src/jak1/engine/mods/flight-stream.gc",
+  "goal_src/jak1/engine/mods/light-flight.gc",
+  "goal_src/jak1/engine/mods/light-jak-h.gc",
+  "goal_src/jak1/engine/mods/light-jak.gc",
+  "goal_src/jak1/engine/mods/light-wings.gc",
+  "tools/flight-map/README.md",
+  "tools/flight-map/lj-mapscan.gc",
+  "tools/flight-map/lj-mapscan.sh",
+  "tools/flight-map/mapgen.py",
+  "tools/flight-map/scan-jak1.txt"
+ ],
+ "generated": {
+  "goal_src/jak1/engine/mods/flight-map.gc": {
+   "src": "goal_src/jak1",
+   "inputs": [
+    "goal_src/jak1/engine/level/level-info.gc"
+   ],
+   "command": [
+    "python3",
+    "tools/flight-map/mapgen.py",
+    "jak1",
+    "tools/flight-map/scan-jak1.txt",
+    "{src}"
+   ]
+  }
+ },
+ "stock": {
+  ".github/ISSUE_TEMPLATE/jak3-bug-report.yml": {
+   "added": 0,
+   "removed": 75
+  },
+  "README.md": {
+   "added": 101,
+   "removed": 48
+  },
+  "decompiler/config.cpp": {
+   "added": 6,
+   "removed": 0
+  },
+  "decompiler/config.h": {
+   "added": 3,
+   "removed": 0
+  },
+  "decompiler/config/jak1/jak1_config.jsonc": {
+   "added": 2,
+   "removed": 1
+  },
+  "decompiler/level_extractor/extract_level.cpp": {
+   "added": 33,
+   "removed": 0
+  },
+  "game/graphics/opengl_renderer/loader/Loader.cpp": {
+   "added": 42,
+   "removed": 3
+  },
+  "game/graphics/opengl_renderer/loader/LoaderStages.cpp": {
+   "added": 13,
+   "removed": 8
+  },
+  "game/graphics/opengl_renderer/loader/common.h": {
+   "added": 7,
+   "removed": 0
+  },
+  "game/graphics/pipelines/opengl.cpp": {
+   "added": 3,
+   "removed": 1
+  },
+  "goal_src/jak1/dgos/game.gd": {
+   "added": 9,
+   "removed": 0
+  },
+  "goal_src/jak1/engine/camera/cam-master.gc": {
+   "added": 9,
+   "removed": 3
+  },
+  "goal_src/jak1/engine/camera/cam-update.gc": {
+   "added": 1,
+   "removed": 0
+  },
+  "goal_src/jak1/engine/collide/collide-shape.gc": {
+   "added": 3,
+   "removed": 1
+  },
+  "goal_src/jak1/engine/draw/drawable.gc": {
+   "added": 2,
+   "removed": 1
+  },
+  "goal_src/jak1/engine/level/load-boundary.gc": {
+   "added": 3,
+   "removed": 1
+  },
+  "goal_src/jak1/engine/mods/mod-custom-code.gc": {
+   "added": 1,
+   "removed": 0
+  },
+  "goal_src/jak1/engine/target/logic-target.gc": {
+   "added": 9,
+   "removed": 1
+  },
+  "goal_src/jak1/engine/target/target-handler.gc": {
+   "added": 3,
+   "removed": 0
+  },
+  "goal_src/jak1/engine/target/target.gc": {
+   "added": 18,
+   "removed": 2
+  },
+  "goal_src/jak1/game.gp": {
+   "added": 7,
+   "removed": 0
+  },
+  "goal_src/jak1/pc/util/pc-anim-util.gc": {
+   "added": 3,
+   "removed": 0
+  }
+ }
+}

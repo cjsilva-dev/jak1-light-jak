@@ -1,0 +1,15 @@
+# sha256 of the files this mod keeps the same as its sibling mods (Dark Flight, True Flight, Light Jak,
+# JET-Board Start). Change them in jak3-true-flight first, copy the change to the others, then update the
+# sums in each (python3 .github/scripts/mod-checks/shared_files.py --write). Checked by the Mod checks workflow.
+54248e9a05608fd51dcec35bf6b0a7c465202c8dfe0f0a93416041797de161eb  .github/ISSUE_TEMPLATE/bug-report.yml
+13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a  .github/ISSUE_TEMPLATE/config.yml
+aeb09d4e91f79a69156d435293f1a72fc1920eba629fc37ae587ce185f372581  .github/scripts/mod-checks/common.py
+4da723256c15082c73a49f35349ddbbc2be0c0a1d8b0c7b49368a3bbba790c93  .github/scripts/mod-checks/map_regenerates.py
+cfca20b0e4a529485b7109c9b8fd04ac463ac4810cbbe79337788b8b9294209a  .github/scripts/mod-checks/no_debug_leftovers.py
+724c856a0b00920404bb4e5c4515eb18ce6591d8385d856b50c0d85eaedcc97b  .github/scripts/mod-checks/shared_files.py
+f793b2ca715d75f6272e50b63a36add685cb61330b33c0280caff655935a121e  .github/scripts/mod-checks/stock_file_budget.py
+59919620ac344f19f5f79e75afa5d0b07d2b83fa5c98f9b33356973d15756d7e  .github/workflows/dev-linux-build.yml
+25b72208ca2846966d959ee5078981b5f781dd79691643dc3b5b5e4e922131ba  .github/workflows/mod-checks.yml
+9fed4ca92cb86104e8bac71df8d58e221793c454198e17723c95011b75219137  README.opengoal.md
+22a6e80838a998eef9ef8a357fec5b8378f07bda168a972f66158cca3767243c  goal_src/jak1/engine/mods/flight-map.gc
+e0cde45b4722dfc67889aff7ac80ff6276534ab153578b3826acb7152910acbe  tools/flight-map/mapgen.py
