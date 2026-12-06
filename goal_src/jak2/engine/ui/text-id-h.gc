@@ -853,8 +853,6 @@
   (pad-circle #x2001)
   (pad-x #x2002)
   (pad-square #x2003)
-  ;; DARK FLIGHT
-  (progress-secrets-dark-angel-wings #x2100)
 
   ;; destination names text
   (caspad-name #x10000)

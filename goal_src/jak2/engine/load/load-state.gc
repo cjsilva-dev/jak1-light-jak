@@ -66,17 +66,7 @@
       )
     (label cfg-19)
     )
-  (dotimes (i LEVEL_MAX)
-    (if (-> this want i name)
-        (fs-lvl-log "want" (-> this want i name) (-> this want i display?) #f)
-        )
-    )
   (add-borrow-levels this)
-  (when (and *fs-want-levels-hook* (not *fs-in-want-hook?*))
-    (set! *fs-in-want-hook?* #t)
-    (*fs-want-levels-hook*)
-    (set! *fs-in-want-hook?* #f)
-    )
   0
   )
 

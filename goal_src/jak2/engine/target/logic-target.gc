@@ -1722,11 +1722,7 @@
                   (not (and (= *cheat-mode* 'debug) (cpad-hold? (-> self control cpad number) r2)))
                   )
              )
-        ;; FLIGHT MOD: a fall through a level that wasn't there, right after flying, puts Jak back
-        ;; over solid ground instead (flight-stream.gc)
-        (if (not (and *fs-endlessfall-hook* (*fs-endlessfall-hook*)))
-            (send-event self 'attack-invinc #f (static-attack-info ((id (new-attack-id)) (mode 'endlessfall))))
-            )
+        (send-event self 'attack-invinc #f (static-attack-info ((id (new-attack-id)) (mode 'endlessfall))))
         )
     )
   (set! (-> self control bend-speed) (if (logtest? (-> self control status) (collide-status on-surface))
@@ -2604,30 +2600,7 @@
   (none)
   )
 
-;; the airborne pose logic lives in target-darkjak.gc (dark-flight-pose) and is
-;; called by name, so it can be hot-reloaded -- states keep their own copy of target-post itself.
-(define-extern dark-flight-pose (function none :behavior target))
-
 (defbehavior target-post target ()
-  ;; DARK FLIGHT MOD: while the wings are out, hold the crouch-jump tuck (the frame the
-  ;; game itself freezes on during a high jump) in EVERY airborne state. Runs after the
-  ;; state code, right before the skeleton is evaluated, so no state can override it.
-  (cond
-    ((or (logtest? (-> self control status) (collide-status on-surface on-ground))
-         (not (focus-test? self dark)))
-     ;; grounded, or no longer Dark Jak: fold everything away no matter which state
-     ;; brought us here (getting hit or de-transforming mid-air skips the airborne hooks)
-     (if (or *dark-wings-out?* *dark-wings-want?*)
-         (dark-flight-fold)
-         )
-     )
-    ((= (-> self state name) 'target-hit)
-     ;; getting hit mid-flight: let the hit reaction play instead of holding the flight tuck
-     )
-    (else
-     (dark-flight-pose)
-     )
-    )
   (target-real-post)
   (none)
   )

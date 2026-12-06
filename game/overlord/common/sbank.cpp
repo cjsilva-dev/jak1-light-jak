@@ -8,21 +8,15 @@
 
 #include "game/runtime.h"
 
-// DARK FLIGHT: one extra level bank slot (6 -> 7), so the mod can keep one sound bank (the wing
-// sounds: Metal Kor's NEST6 or the pegasus's FOREST2) loaded everywhere without taking a slot the
-// level system needs. Jak 2 only -- Jak 1 is kept at its stock six (see AllocateBank); Jak 3 and
-// Jak X have their own bank arrays. On PC the spu_loc/size values are bookkeeping only:
-// snd_BankLoadEx ignores them and loads banks into their own memory.
-static constexpr int N_BANKS = 7;
+static constexpr int N_BANKS = 6;
 
 SoundBank gCommonBank;
 SoundBank gGunBank;
 SoundBank gBoardBank;
-SoundBank gLevelBanks[4];
+SoundBank gLevelBanks[3];
 
 SoundBank* gBanks[N_BANKS] = {&gCommonBank,    &gGunBank,       &gBoardBank,
-                              &gLevelBanks[0], &gLevelBanks[1], &gLevelBanks[2],
-                              &gLevelBanks[3]};
+                              &gLevelBanks[0], &gLevelBanks[1], &gLevelBanks[2]};
 
 void sbank_init_globals() {
   gCommonBank = {};
@@ -75,21 +69,14 @@ void InitBanks() {
     strncpy(gBanks[5]->name.data(), "level2", 16);
     gBanks[5]->spu_loc = 0x1B6740;
     gBanks[5]->spu_size = 0x42800;
-
-    // DARK FLIGHT: the extra slot (spu_loc/size unused on PC, see above)
-    strncpy(gBanks[6]->name.data(), "level3", 16);
-    gBanks[6]->spu_loc = 0x1F8F40;
-    gBanks[6]->spu_size = 0x42800;
   }
 }
 
 SoundBank* AllocateBank() {
   int idx = 0;
-  // DARK FLIGHT: Jak 1 keeps the stock six banks (the seventh slot is for Jak 2's wing sounds)
-  const int n_banks = (g_game_version == GameVersion::Jak1) ? N_BANKS - 1 : N_BANKS;
   // find a bank with unk1 = 0, or return nullptr if none exists
   while (true) {
-    if (idx >= n_banks) {
+    if (idx >= N_BANKS) {
       return nullptr;
     }
 

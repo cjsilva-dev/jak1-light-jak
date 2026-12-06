@@ -98,8 +98,7 @@
   (hero-mode)
   (big-head)
   (little-head)
-  (game-secret-unknown)
-  (dark-angel-wings)) ;; DARK FLIGHT: wing style (off = Metal Head)
+  (game-secret-unknown))
 ;; ---game-secrets
 
 (defenum game-score
