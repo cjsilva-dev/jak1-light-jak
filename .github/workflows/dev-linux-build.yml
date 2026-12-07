@@ -1,15 +1,39 @@
 name: Dev Linux Build (manual)
 
 # Builds the Linux engine binaries (gk, goalc, extractor) for local testing of engine changes,
-# with the same preset the mod release pipeline uses.
+# with the same preset the mod release pipeline uses. Tick all_platforms to also build Windows
+# and macOS the way a release would, without tagging or publishing anything.
 on:
   workflow_dispatch:
+    inputs:
+      all_platforms:
+        description: "Also build Windows and macOS (no release is made)"
+        type: boolean
+        default: false
 
 jobs:
   build_linux:
     uses: ./.github/workflows/linux-build-clang.yaml
     with:
       cmakePreset: "Release-linux-clang-static"
+      cachePrefix: "static"
+      uploadArtifacts: true
+    secrets: inherit
+
+  build_windows:
+    if: ${{ inputs.all_platforms }}
+    uses: ./.github/workflows/windows-build-clang.yaml
+    with:
+      cmakePreset: "Release-windows-clang-static"
+      cachePrefix: "static"
+      uploadArtifacts: true
+    secrets: inherit
+
+  build_macos:
+    if: ${{ inputs.all_platforms }}
+    uses: ./.github/workflows/macos-build.yaml
+    with:
+      cmakePreset: "Release-macos-x86_64-clang-static"
       cachePrefix: "static"
       uploadArtifacts: true
     secrets: inherit
