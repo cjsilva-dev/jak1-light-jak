@@ -105,8 +105,10 @@ def main(argv):
     found = findings()
     if "--update-allowlist" in argv:
         with open(ALLOW, "w") as f:
-            f.write("# Known debug forms in the shipped game code, kept on purpose for now (no-debug-leftovers reports\n")
-            f.write("# them as WARN). One per line: <path>: <code without comments>. Remove a line once its code is gone.\n")
+            f.write("# Console lines kept on purpose in the shipped game code (no-debug-leftovers reports them as WARN):\n")
+            f.write("# messages for when something goes wrong (a rescue, a level that will not load, a model that does not\n")
+            f.write("# match) and lines that only print in a debug boot or behind a switch that is off. They go to the game\n")
+            f.write("# log, which the bug form asks for. One per line: <path>: <code without comments>.\n")
             for path, code in sorted({(p, c) for p, _, _, c in found}):
                 f.write("%s: %s\n" % (path, code))
         print("UPDATED .github/debug-allowlist.txt: %d entries" % len({(p, c) for p, _, _, c in found}))

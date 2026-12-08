@@ -1,10 +1,10 @@
-# Known debug forms in the shipped game code, kept on purpose for now (no-debug-leftovers reports
-# them as WARN). One per line: <path>: <code without comments>. Remove a line once its code is gone.
+# Console lines kept on purpose in the shipped game code (no-debug-leftovers reports them as WARN):
+# messages for when something goes wrong (a rescue, a level that will not load, a model that does not
+# match) and lines that only print in a debug boot or behind a switch that is off. They go to the game
+# log, which the bug form asks for. One per line: <path>: <code without comments>.
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "ABYSS: ~A, put Jak back at ~,,0M ~,,0M ~,,0M (~D)~%" why (-> *fs-safe-pos* x) (-> *fs-safe-pos* y)
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FS: ground below Jak, the death line of ~A doesn't apply (~,,0M ~,,0M ~,,0M)~%"
-goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FS: landed on ~A, ~A no longer displayed~%" lv nm)
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FS: the level set keeps being changed back, hands off for 5 s (~A ~A)~%" here next))
-goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FS: ~A displayed again (~S)~%" *fs-hidden-level* why)
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FSDUMP hold ~A landed ~A hidden ~A artist ~A~%" *fs-vis-hold?* *fs-vis-landed?* *fs-hidden-level*
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FSDUMP level ~A ~A~%" (-> *level* level i name) (-> *level* level i status))))))
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FSDUMP now ~A next ~A prev ~A current-level ~A vis ~A~%" *fs-stream-now* *fs-stream-next*
@@ -12,7 +12,9 @@ goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FSDUMP safe ~,,0M ~,,0M ~
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FSDUMP want ~A ~A~%" (-> *load-state* want i name) (-> *load-state* want i display?))))
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "FSDUMP ~S frame ~D pos ~,,0M ~,,0M ~,,0M speed ~,,0M~%" why now (-> p x) (-> p y) (-> p z)
 goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "LVL ~D stream ~A ~A " frame here next)
-goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "keep ~A ~A ~,,0M ~,,0M~%" keep0 keep1 (-> pos x) (-> pos z)))))
+goal_src/jak1/engine/mods/flight-stream.gc: (format 0 "keep ~A ~A ~,,0M ~,,0M~%" keep0 keep1 (-> pos x) (-> pos z))))))
+goal_src/jak1/engine/mods/flight-stream.gc: (if *debug-segment* (format 0 "FS: landed on ~A, ~A no longer displayed~%" lv nm))
+goal_src/jak1/engine/mods/flight-stream.gc: (if *debug-segment* (format 0 "FS: ~A displayed again (~S)~%" *fs-hidden-level* why))
 goal_src/jak1/engine/mods/light-jak-h.gc: (if (not p) (format 0 "light-jak: no memory for the ~A~%" ,what))
 goal_src/jak1/engine/mods/light-jak.gc: (format 0 "light-jak: the puppet has ~D bones, only ~D are copied~%" (-> ours length) LJ_MAX_NODES))
 goal_src/jak1/engine/mods/light-jak.gc: (if (> missing 0) (format 0 "light-jak: ~D of ~D puppet bones have no match on Jak~%" missing (-> self node-count))))

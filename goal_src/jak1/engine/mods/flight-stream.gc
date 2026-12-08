@@ -280,11 +280,12 @@
                 (set! *fs-in-want-hook?* was))
               (if keep0 (want-display-level *load-state* keep0 'display))
               (if keep1 (want-display-level *load-state* keep1 'display))
-              ;; one line per change of the level set: with the FSDUMP lines of the abyss net, the history a fall
-              ;; through the world is diagnosed from
+              ;; in a debug boot, one line per change of the level set: with the FSDUMP lines of the abyss net, the
+              ;; history a fall through the world is diagnosed from
               ;; (format takes at most six arguments: two calls)
-              (format 0 "LVL ~D stream ~A ~A " frame here next)
-              (format 0 "keep ~A ~A ~,,0M ~,,0M~%" keep0 keep1 (-> pos x) (-> pos z)))))
+              (when *debug-segment*
+                (format 0 "LVL ~D stream ~A ~A " frame here next)
+                (format 0 "keep ~A ~A ~,,0M ~,,0M~%" keep0 keep1 (-> pos x) (-> pos z))))))
         ))
     0)
   (none))
@@ -330,7 +331,7 @@
           (let ((nm (-> *load-state* want i name)))
             (when (and nm (!= nm lv) (fs-mapped? nm) (-> *load-state* want i display?)
                        (not (and hop? (or (= nm *fs-takeoff-shown0*) (= nm *fs-takeoff-shown1*)))))
-              (format 0 "FS: landed on ~A, ~A no longer displayed~%" lv nm)
+              (if *debug-segment* (format 0 "FS: landed on ~A, ~A no longer displayed~%" lv nm))
               (want-display-level *load-state* nm #f)
               (set! *fs-hidden-level* nm))))
         (fs-set-checkpoint-near lv pos))))
@@ -339,7 +340,7 @@
 (defun fs-show-hidden ((why string))
   "Display the level the landing hid again (rule 6)."
   (when *fs-hidden-level*
-    (format 0 "FS: ~A displayed again (~S)~%" *fs-hidden-level* why)
+    (if *debug-segment* (format 0 "FS: ~A displayed again (~S)~%" *fs-hidden-level* why))
     (want-display-level *load-state* *fs-hidden-level* 'display)
     (set! *fs-shown-level* *fs-hidden-level*)
     (set! *fs-shown-frame* (fs-now))
