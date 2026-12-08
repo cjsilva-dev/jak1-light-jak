@@ -63,7 +63,8 @@ invisible walls or height limits.
   lines for each load step, a missing level file being skipped with an error instead of stopping the game, and
   three more cached levels for Jak II only
 
-Every change to the game's own files is marked with a `LIGHT JAK` comment.
+Every change to the game's own files under `goal_src/` and `decompiler/` is marked with a `LIGHT JAK` comment. The four
+renderer files above carry the same changes as Dark Flight and True Flight and are not marked.
 
 ## Tuning
 
@@ -91,7 +92,8 @@ OpenGOAL launcher as usual.
 ## Credits
 
 Built on [OpenGOAL](https://github.com/open-goal/jak-project) and the
-[OpenGOAL mod base](https://github.com/OpenGOAL-Mods/OG-Mod-Base). Light Jak is the work of cjsilva-dev; the flight is
+[OpenGOAL mod base](https://github.com/OpenGOAL-Mods/OG-Mod-Base). The code was written by Claude (Anthropic's AI model);
+cjsilva-dev designed and directed the mod and play-tested it. The flight is
 shared with the [True Flight](https://github.com/cjsilva-dev/jak3-true-flight) (Jak 3) and
 [Dark Flight](https://github.com/cjsilva-dev/jak2-dark-flight) (Jak II) mods.
 

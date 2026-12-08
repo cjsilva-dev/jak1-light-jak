@@ -9,7 +9,7 @@
 ;; then X again takes off (any X while falling too); X flaps after a short wind-up and holding X keeps lifting; L1 held
 ;; glides, R1 in a glide is the glide turbo; R1 held while flapping flies fast, an R1 tap is the dash; Square is the
 ;; superhero landing (Jak 1's ground pound, plunging). The numbers are True Flight's Light Jak numbers (light-jak-h.gc):
-;; Corey wants it to feel like Jak 3's Light Jak, not Dark Flight.
+;; it should feel like Jak 3's Light Jak, not Dark Flight.
 ;;
 ;; Hooks (all tagged LIGHT JAK): lj-flight-air at the top of the :trans of target-jump, -double-jump, -high-jump and
 ;; -falling (target.gc); lj-post in target-post (logic-target.gc), before the animation is evaluated;
@@ -186,7 +186,7 @@
     (fs-land (-> jak control trans)) ;; the other level off unless he's over it, the checkpoint, vis back once safe (flight-stream.gc rule 6)
     (lj-reset!)
     ;; the game's own camera ran on underneath the flight camera, trailing far behind a fast flight; the flight camera
-    ;; blends back to it, so put it back behind Jak first (Corey, 2026-11-19: "when you land the camera goes nuts and
+    ;; blends back to it, so put it back behind Jak first (play test, 2026-11-19: "when you land the camera goes nuts and
     ;; zooms out")
     (if (< 0.0 (-> *lj* cam-blend)) (set! (-> *lj* cam-reset?) #t))
     (set! (-> jak control last-trans-any-surf quad) (-> jak control trans quad))
@@ -261,7 +261,7 @@
             (if (cpad-hold? (-> self control cpad number) r1) *lj-fly-fast-mods* *lj-fly-mods*))
       (lj-dash)
       ;; L1 glides, except while a flap plays out: Jak 3's flap (swoop-again) runs to its end under flight gravity
-      ;; before swoop-falling glides again. Gliding through it climbed on glide gravity, ~70% higher (Corey,
+      ;; before swoop-falling glides again. Gliding through it climbed on glide gravity, ~70% higher (play test,
       ;; 2026-10-17: "he floats way more up than light jak"). Leaving a glide puts flight gravity back.
       (cond
         ((and (cpad-hold? (-> self control cpad number) l1)
@@ -327,7 +327,7 @@
 ;; Why our own mix: the jump states keep running their animation code in flight, and target-double-jump writes a blend
 ;; weight into channel 1 every frame, so a ja-channel-push! crossfade (whose control channel is channel 1) was forced
 ;; to full at once and the glide pose snapped in (filmed, 2026-10-17); and each flap used to jump the frame
-;; straight back to the crouch, a pop on every press (Corey: "the flap during x presses still feels choppy"). Our post
+;; straight back to the crouch, a pop on every press (play test: "the flap during x presses still feels choppy"). Our post
 ;; runs after their code, so the weights and frames set here are the ones evaluated.
 (defun lj-smooth ((x float))
   "smoothstep on 0-1"

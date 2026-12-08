@@ -8,7 +8,7 @@ Scans the mod-owned .gc files under goal_src/ and the lines the mod added to sto
   console-print  (format 0 ...) / (format #t ...): prints to the console in every player's game
   option-on      (define *...-opt-...* #t): a test option left switched on
   repl-form      (ml ...), (mi), (lt), (asm-file ...), (make-group ...): REPL commands inside game code
-  harness        autopilot / probe-driver names
+  harness        scripted-input test code (an autopilot that plays the pad) left in game code
   break          (break!): stops the game in a debug build
 A finding listed in .github/debug-allowlist.txt (`<path>: <code>`, matched on the code text, not the line number) is
 reported as WARN and does not fail the check; anything else is a FAIL.

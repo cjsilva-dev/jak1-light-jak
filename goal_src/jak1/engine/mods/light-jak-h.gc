@@ -16,7 +16,7 @@
 ;;
 ;; Tuning lives in ONE static structure so it can be changed live from the REPL ((set! (-> *lj-tune* glide-sink) ...))
 ;; and compared one to one with True Flight's values (named beside each field): the flight must feel
-;; like Jak 3's Light Jak, not like Dark Flight (Corey, 2026-10-16). State lives in one static structure too: a handle
+;; like Jak 3's Light Jak, not like Dark Flight (2026-10-16). State lives in one static structure too: a handle
 ;; or a 64-bit value in a plain Jak 1 global loses its top half (symbol values are 32 bits), which once spawned a new
 ;; puppet every frame (2026-10-15).
 
@@ -64,7 +64,7 @@
    (glide-fric        float)
    (glide-pitch       float)      ;; degrees of forward lean in a glide (Jak 3's Light glide is upright: a small lean sells it on Jak 1's jump pose)
    (pitch-ease        float)      ;; per second: the lean eases toward its target (it was 3 degrees a FRAME: at
-                                  ;; 90 Hz he tipped in 0.1 s, before his limbs had blended; Corey: "awkward")
+                                  ;; 90 Hz he tipped in 0.1 s, before his limbs had blended; play test: "awkward")
    ;; ---- the superhero landing (Square in flight = Jak 1's ground pound, plunging) ----
    (slam-speed        float)      ;; the plunge starts at least this fast (*fc-slam-speed*)
    (slam-max          float)      ;; terminal plunge speed (Jak 1's own ground-pound cap)
@@ -103,7 +103,7 @@
    ;; the glide: Jak's swim stroke (eichar-swim-walk-ja, raw frames 0-33) held near its widest spread, swaying.
    ;; Screenshots of 2026-10-17 picked it over eleven loops: frames 0-3 and 15-18 spread, 9-12 tucked.
    (pose-glide-mid    float)      ;; raw frame the sway centres on
-   (pose-glide-amp    float)      ;; frames either side (Corey, 2026-10-17: "i liked his swimming animation during the
+   (pose-glide-amp    float)      ;; frames either side (play test, 2026-10-17: "i liked his swimming animation during the
                                   ;; glide, it was the wings i didn't like": keep 2.0 at 0.7 Hz, the build he played)
    (pose-sway-hz      float)      ;; sways per second
    (pose-turbo-sway   float)      ;; ... times this in a turbo
@@ -130,12 +130,12 @@
    (wing-stroke       time-frame) ;; one full stroke per X press
    (wing-idle-fps     float)      ;; between presses the wings only drift
    (wing-glide-fps    float)      ;; gliding, the wings keep flapping the FLY loop (symmetric; the pelican's own glide
-                                  ;; loop banks to one side, Corey: "crooked") at this pace at cruise speed, faster as
+                                  ;; loop banks to one side, play test: "crooked") at this pace at cruise speed, faster as
                                   ;; the glide speeds up (Jak 3's true-flight-glide-pose); held still they looked frozen
    (wing-glide-min    float)      ;; pace multiplier bounds. Jak 3: loop rate 0.6 x speed/cruise in 0.4-1.6
                                   ;; (*tf-glide-loop-rate* / -rate-min / -rate-max). The pelican's stroke is ~14 frames
                                   ;; (a short bird beat, not Light Jak's long swoop), so Jak 3's pace (18) flapped
-                                  ;; "way too fast" (Corey, 2026-10-17): 7 at cruise (a stroke every 2 s), x2 at most
+                                  ;; "way too fast" (play test, 2026-10-17): 7 at cruise (a stroke every 2 s), x2 at most
    (wing-glide-max    float)
    (wing-blend        time-frame) ;; crossfade when a glide starts or ends (the wings change pace and phase)
    (flap-fresh        time-frame))) ;; a press this recent restarts the wing stroke
