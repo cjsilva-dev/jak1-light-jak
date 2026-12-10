@@ -1149,6 +1149,7 @@
       (set! (-> self control mod-surface) *jump-mods*)
       (set! (-> self control unknown-uint20) (the-as uint arg0))
       (set-time! (-> self state-time)))
+  :exit (behavior () (lj-state-exit)) ;; LIGHT JAK: a flight can start in a fall, so leaving one ends it too
   :trans
     (behavior ()
       (lj-flight-air) ;; LIGHT JAK

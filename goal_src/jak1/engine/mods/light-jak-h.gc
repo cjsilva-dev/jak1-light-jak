@@ -172,7 +172,7 @@
        :wings? #t :wing-stroke (seconds 0.45) :wing-idle-fps 5.0 :wing-glide-fps 7.0 :wing-glide-min 0.67 :wing-glide-max 2.0 :wing-blend (seconds 0.3) :flap-fresh (seconds 0.04)))
 
 (deftype lj-state (structure)
-  ((on?           symbol)     ;; Light Jak form on (R3 toggles)
+  ((on?           symbol)     ;; Light Jak form on (R3 toggles; off at boot and on every load, game-info.gc)
    (flying?       symbol)     ;; a flight is in progress (set at takeoff, cleared at the landing / state exit)
    (gliding?      symbol)     ;; L1 held in flight
    (holding?      symbol)     ;; X still held through the last flap
@@ -199,7 +199,7 @@
    (wings         handle)
    (hidden-proc   process-drawable))) ;; the process whose mesh the draw skips (Jak while the puppet stands in), or #f
 
-(define *lj* (new 'static 'lj-state :on? #t))
+(define *lj* (new 'static 'lj-state :on? #f))
 ;; a zeroed handle or pointer is NOT "none" here (0 is true in GOAL): set the empties at load
 (set! (-> *lj* puppet) (the-as handle #f))
 (set! (-> *lj* wings) (the-as handle #f))

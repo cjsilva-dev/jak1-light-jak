@@ -199,8 +199,8 @@
       (= name 'target-high-jump) (= name 'target-falling)))
 
 (defbehavior lj-state-exit target ()
-  "From target-exit, which every flight state leaves through: going anywhere but another flight state ends the
-   flight (a hit, a death, a cutscene, a swim, the ground). The superhero landing keeps flying into target-flop and
+  "From target-exit and target-falling's :exit, which every flight state leaves through: going anywhere but another
+   flight state ends the flight (a hit, a death, a cutscene, a swim, the ground). The superhero landing keeps flying into target-flop and
    nowhere else: a slam that target-flop's :enter hands straight on (yellow eco's jump blast) ends here, on the way out
    of that next state."
   (let ((next (-> self next-state name)))

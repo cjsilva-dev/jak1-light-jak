@@ -178,6 +178,7 @@
      ;; we are doing a full restart.
      ;; reset everything!
      (reset-all-hint-controls)
+     (set! (-> *lj* on?) #f) ;; LIGHT JAK: a load or a new game starts as normal Jak
      (set-continue! this
                     (cond
                       (continue-point-override (empty) continue-point-override)

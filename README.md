@@ -9,7 +9,7 @@ True Flight mod for Jak 3, with the same numbers, so it should feel like Jak 3's
 
 | Input | Action |
 |---|---|
-| **R3** (click the right stick) | Light Jak on or off, in a burst of light. Standing, he raises his arm the way he does at an eco vent. Every boot starts as Light Jak |
+| **R3** (click the right stick) | Light Jak on or off, in a burst of light. Standing, he raises his arm the way he does at an eco vent. Every load starts as normal Jak |
 | **X** in the air | The first X after a jump (or after climbing up from a ledge) is still the double jump; after that, each X flaps the wings. **Hold X** through a flap for extra lift |
 | **L1** in the air | Take off into a glide (press it; holding L1 is still the crouch on the ground). Hold it to keep gliding |
 | **X while gliding** | Big launch upward |
